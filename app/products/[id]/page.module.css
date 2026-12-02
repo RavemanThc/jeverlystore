@@ -1,0 +1,241 @@
+.page {
+  min-height: 100vh;
+  background: var(--cream);
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 6%;
+  background: #fff;
+  border-bottom: 1px solid #e9e3dc;
+}
+.back {
+  font-size: 12px;
+  letter-spacing: 0.6px;
+}
+.main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px 6% 90px;
+}
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.breadcrumbs li + li::before {
+  content: "/";
+  margin-right: 10px;
+  color: #b9aca0;
+}
+.breadcrumbs a:hover,
+.back:hover,
+.source:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: center;
+}
+.visual {
+  background: #f1ece7;
+  overflow: hidden;
+}
+.visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+}
+.details {
+  padding: 20px 0;
+  min-width: 0;
+}
+.eyebrow {
+  color: #876b37;
+  font-size: 10px;
+  letter-spacing: 2px;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+.details h1 {
+  font: normal clamp(32px, 3.5vw, 54px) / 1.15 Georgia, serif;
+  letter-spacing: -0.6px;
+  margin: 20px 0 26px;
+  overflow-wrap: anywhere;
+}
+.description {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.specifications {
+  padding: 8px 0;
+  margin: 22px 0 24px;
+  border-top: 1px solid #e2d8ce;
+  border-bottom: 1px solid #e2d8ce;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.specifications div {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 20px;
+  padding: 10px 0;
+}
+.specifications dt {
+  color: var(--muted);
+}
+.specifications dd {
+  margin: 0;
+}
+.priceBlock {
+  margin-bottom: 27px;
+}
+.price {
+  margin: 0 0 10px;
+  font: 30px / 1.3 Georgia, serif;
+}
+.note {
+  max-width: 390px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+.primary {
+  display: block;
+  padding: 20px 18px;
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  transition: background 0.2s;
+}
+.primary:hover {
+  background: #574832;
+}
+.source {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 11px;
+  color: #876b37;
+}
+.related {
+  margin-top: 100px;
+  padding-top: 55px;
+  border-top: 1px solid #e2d8ce;
+}
+.related h2 {
+  margin: 12px 0 35px;
+  font: normal 34px / 1.25 Georgia, serif;
+}
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.relatedCard {
+  display: block;
+}
+.relatedCard img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #f1ece7;
+}
+.relatedCard h3 {
+  margin: 20px 0 8px;
+  font: normal 23px / 1.3 Georgia, serif;
+}
+.relatedCard p {
+  margin: 0 0 14px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.relatedCard span {
+  font-size: 13px;
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 40px 6%;
+  background: #f0e5e1;
+  font-size: 12px;
+}
+.footer p {
+  color: var(--muted);
+}
+@media (max-width: 800px) {
+  .product {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .visual {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .details h1 {
+    font-size: 38px;
+  }
+  .related {
+    margin-top: 55px;
+  }
+  .relatedGrid {
+    gap: 18px;
+  }
+  .relatedCard h3 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 520px) {
+  .header {
+    padding: 16px 5%;
+    gap: 15px;
+  }
+  .back {
+    font-size: 10px;
+  }
+  .main {
+    padding: 22px 5% 55px;
+  }
+  .breadcrumbs ol {
+    margin-bottom: 22px;
+  }
+  .details h1 {
+    font-size: 34px;
+  }
+  .relatedGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .relatedCard h3 {
+    font-size: 19px;
+  }
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .footer p {
+    margin: 0;
+  }
+}

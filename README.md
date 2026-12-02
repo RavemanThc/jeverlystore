@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jeverly Butique
 
-## Getting Started
+Україномовний магазин прикрас: Next.js App Router + TypeScript + Firebase Authentication. Кожен React-компонент має власний CSS Module. Глобальні стилі містять лише скидання та спільні змінні.
 
-First, run the development server:
+## Запуск
 
-```bash
+```sh
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Відкрийте http://localhost:3000. Перевірка production-збірки: `npm run build`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Авторизація
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Конфігурацію вашого Firebase Web App підключено через `.env.local`, який не потрапляє до Git. Шаблон для інших середовищ: `.env.example`.
 
-## Learn More
+У Firebase Console → Authentication → Sign-in method увімкніть Email/Password та Google. У Settings → Authorized domains додайте домен сайту та localhost для розробки. Після зміни змінних середовища перезапустіть dev-сервер; production потребує нової збірки.
 
-To learn more about Next.js, take a look at the following resources:
+Реалізовано вхід, реєстрацію, Google, відновлення пароля та вихід. Мова Firebase — українська. Початковий `src/firebaseconfig.js` збережено; застосунок використовує `lib/firebase.ts`, який безпечно ініціалізує Firebase один раз. Analytics автоматично не підключається.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Сервер товарів для Firebase Authentication не потрібен. Реальний вхід потребує ввімкнених провайдерів та перевірки користувачем зі своїм обліковим записом.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Майбутній Node.js + PostgreSQL API
 
-## Deploy on Vercel
+Поки `NEXT_PUBLIC_API_URL` порожній, каталог показує 19 товарів із 16 публікацій @jeverllyb. Останнє оновлення — 2 грудня 2026 року: додано 4 нові товари. Дані зберігаються в `data/instagram-products.json`, тексти джерел — у `data/instagram-sources.json`, фото — у `public/products`. Це локальний каталог, без автоматичної синхронізації Instagram. До PostgreSQL звертається лише ваш backend.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Коли сервер буде готовий, задайте адресу, наприклад `http://localhost:4000/api`. Очікуваний запит: GET `{NEXT_PUBLIC_API_URL}/products`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Запропонований контракт, який можна адаптувати в `lib/products.ts`:
+
+```json
+{
+  "products": [
+    {
+      "id": "ring-001",
+      "name": "Назва прикраси",
+      "category": "Каблучки",
+      "material": "Підтверджений опис матеріалу",
+      "description": "Опис товару",
+      "price": 180,
+      "currency": "USD",
+      "image": "https://your-cdn.example/ring.jpg"
+    }
+  ]
+}
+```
+
+Категорії: Каблучки, Сережки, Кольє, Браслети, Шарми. `price` — сума в основних одиницях валюти. Якщо адресу API задано, помилка сервера показується користувачу; реальний каталог не підміняється демотоварами.
+
+`lib/api.ts` надає `authenticatedFetch` для майбутніх захищених запитів. Firebase ID token передається в Authorization: Bearer. Backend має перевіряти його через Firebase Admin `verifyIdToken` і визначати користувача за перевіреним uid. Секретні service-account ключі зберігайте лише на backend. Дозвольте CORS для адреси фронтенду та заголовка Authorization.
+
+## Можливості та поточні обмеження
+
+Адаптивна головна, фільтри, пошук, перегляд товару, обране та кошик із кількістю й збереженням на цьому пристрої. Діалоги підтримують Escape та утримання фокуса. Підсумки розраховуються окремо для кожної валюти.
+
+Картки товарів використовують фотографії профілю Jeverlly. Для публікацій із кількома виробами використано спільну фотографію, а опис уточнює, за який виріб зазначена ціна. Ціни в гривнях перенесено з публікацій; залишки та розміри не підтверджені. Декоративні фотографії головного банера та секції філософії поки залишаються ілюстративними Unsplash. Профіль: https://www.instagram.com/jeverllyb/ .
+
+Оплату, створення замовлення, розміри та залишки ще не підключено — потрібен контракт backend. Кнопка в кошику відкриває чат через `https://ig.me/m/jeverllyb` у застосунку Instagram. Для вебверсії є запасне посилання на профіль. Склад кошика не передається, повідомлення автоматично не надсилаються. Під час оформлення сервер повинен перевіряти актуальні ціни, валюту, варіанти й залишки.
+
+## Фірмове оформлення
+
+Назву Jeverly Butique та оригінальний логотип JB перенесено з профілю @jeverllyb. Логотип: `public/brand/jeverly-butique.jpg` (доступна в Instagram версія 150×150). Палітра адаптована з логотипа та оформлення профілю: білий, графітовий, золотистий і пудрово-рожевий. Це візуальна адаптація, а не офіційні коди брендбука. Спільний компонент `BrandLogo` має власний CSS Module.
+
+## Google SEO
+
+Кожен товар локального каталогу має окрему сторінку `/products/[id]` з HTML-описом, власними title і description, Open Graph, Twitter Card та навігаційними посиланнями. Пошукові системи можуть перейти на сторінку через назву товару в каталозі. Швидкий перегляд фото залишається доступним.
+
+Після вибору домену вкажіть `SITE_URL` як його повну HTTPS-адресу без шляху, встановіть `SITE_NOINDEX=false` та перескладіть застосунок. Без валідного домену або з `SITE_NOINDEX=true` сторінки мають noindex, а sitemap не містить вигаданих URL. На тестовому середовищі залишайте `SITE_NOINDEX=true`.
+
+`/sitemap.xml` містить головну та сторінки товарів, `/robots.txt` вказує sitemap після налаштування домену. Canonical, Open Graph URL і JSON-LD використовують той самий домен. JSON-LD описує магазин, сайт, товари та навігаційний шлях. Непідтверджені залишки, оцінки, відгуки й актуальні пропозиції не додаються. Ціни з Instagram показано як ціни публікацій; для розширених товарних результатів Google потрібні підтверджені комерційні дані.
+
+### Підключення Search Console після публікації
+
+1. Додайте публічний домен у Google Search Console. Для Domain property підтвердьте DNS-записом у реєстратора. Для URL-prefix property можна встановити `GOOGLE_SITE_VERIFICATION` — значення `content` із наданого Google meta-тега — та перескласти сайт.
+2. Перевірте доступність головної, сторінки товару, `/robots.txt` і `/sitemap.xml` через HTTPS.
+3. Підтвердьте право власності в Search Console та надішліть адресу sitemap. Перевірте головну й товар через URL Inspection.
+4. У Google Rich Results Test перевірте розмітку після публікації. Поява в результатах і позиції залежать від Google; локальна збірка не означає індексацію.
+
+Нові товари після додавання до `data/instagram-products.json` автоматично отримують сторінки й потрапляють у sitemap під час наступної збірки. Налаштування Search Console та імпорт нових публікацій потребують доступу до відповідних сервісів.
